@@ -1,0 +1,203 @@
+{
+  "baseline_end_to_end_accuracy": 0.7877,
+  "improved_end_to_end_accuracy": 0.9864,
+  "validation_accuracy": 0.9856,
+  "training_count": 55000,
+  "validation_count": 5000,
+  "test_count": 10000,
+  "seed": 20261203,
+  "history": [
+    {
+      "epoch": 1,
+      "validation_accuracy": 0.9466
+    },
+    {
+      "epoch": 2,
+      "validation_accuracy": 0.958
+    },
+    {
+      "epoch": 3,
+      "validation_accuracy": 0.9664
+    },
+    {
+      "epoch": 4,
+      "validation_accuracy": 0.9704
+    },
+    {
+      "epoch": 5,
+      "validation_accuracy": 0.9706
+    },
+    {
+      "epoch": 6,
+      "validation_accuracy": 0.9738
+    },
+    {
+      "epoch": 7,
+      "validation_accuracy": 0.9746
+    },
+    {
+      "epoch": 8,
+      "validation_accuracy": 0.9758
+    },
+    {
+      "epoch": 9,
+      "validation_accuracy": 0.978
+    },
+    {
+      "epoch": 10,
+      "validation_accuracy": 0.9762
+    },
+    {
+      "epoch": 11,
+      "validation_accuracy": 0.9746
+    },
+    {
+      "epoch": 12,
+      "validation_accuracy": 0.9788
+    },
+    {
+      "epoch": 13,
+      "validation_accuracy": 0.9782
+    },
+    {
+      "epoch": 14,
+      "validation_accuracy": 0.9786
+    },
+    {
+      "epoch": 15,
+      "validation_accuracy": 0.9778
+    },
+    {
+      "epoch": 16,
+      "validation_accuracy": 0.982
+    },
+    {
+      "epoch": 17,
+      "validation_accuracy": 0.9808
+    },
+    {
+      "epoch": 18,
+      "validation_accuracy": 0.9828
+    },
+    {
+      "epoch": 19,
+      "validation_accuracy": 0.9832
+    },
+    {
+      "epoch": 20,
+      "validation_accuracy": 0.9836
+    },
+    {
+      "epoch": 21,
+      "validation_accuracy": 0.983
+    },
+    {
+      "epoch": 22,
+      "validation_accuracy": 0.9828
+    },
+    {
+      "epoch": 23,
+      "validation_accuracy": 0.984
+    },
+    {
+      "epoch": 24,
+      "validation_accuracy": 0.9832
+    },
+    {
+      "epoch": 25,
+      "validation_accuracy": 0.9856
+    },
+    {
+      "epoch": 26,
+      "validation_accuracy": 0.9848
+    },
+    {
+      "epoch": 27,
+      "validation_accuracy": 0.9844
+    },
+    {
+      "epoch": 28,
+      "validation_accuracy": 0.9842
+    },
+    {
+      "epoch": 29,
+      "validation_accuracy": 0.9842
+    },
+    {
+      "epoch": 30,
+      "validation_accuracy": 0.985
+    }
+  ],
+  "per_class_accuracy": {
+    "0": 0.9887755102040816,
+    "1": 0.9929515418502203,
+    "2": 0.9883720930232558,
+    "3": 0.9861386138613861,
+    "4": 0.9877800407331976,
+    "5": 0.9786995515695067,
+    "6": 0.9916492693110647,
+    "7": 0.9854085603112841,
+    "8": 0.9815195071868583,
+    "9": 0.981169474727453
+  },
+  "model_sha256": "b7e95d2ea40b6a1ee4240f36a96696a1fa77369a3da737938de7e6a9b7a3ff50",
+  "preprocessing": "20x20 area resampling, 28x28 ink center of mass",
+  "architecture": [
+    784,
+    128,
+    10
+  ],
+  "augmentation": "translation +/-1 pixel, rotation +/-0.15 rad, scale 0.9..1.1, shear +/-0.12",
+  "mnist_source": "https://storage.googleapis.com/cvdf-datasets/mnist/",
+  "original_java_verification": [
+    "ORIGINAL_JAVA_BASELINE 7877/10000",
+    "ORIGINAL_AFTER_30 987/10000",
+    "ORIGINAL_PREDICTED_COUNTS [0, 0, 13, 0, 0, 0, 0, 0, 9987, 0]"
+  ],
+  "release": "2.0.0",
+  "previous_release_java_verification": [
+    "JAVA_BASELINE 9864/10000",
+    "AFTER_30_SAME_DIGIT_CORRECTIONS 9857/10000",
+    "ACCEPTED 1",
+    "CORRECTION_PROBABILITY 0.11496406897013117 -> 0.9317033158396739",
+    "CLASS_COUNTS [980, 1135, 1032, 1010, 982, 892, 958, 1028, 974, 1009]",
+    "CLASS_BEFORE [969, 1127, 1020, 996, 970, 873, 950, 1013, 956, 990]",
+    "CLASS_AFTER [968, 1126, 1013, 996, 971, 871, 949, 1013, 962, 988]",
+    "PREDICTED_COUNTS [977, 1135, 1025, 1015, 983, 883, 960, 1035, 982, 1005]",
+    "280PX_DARK_ON_WHITE 984/1000",
+    "280PX_WHITE_ON_BLACK 984/1000"
+  ],
+  "java_verification": [
+    "JAVA_BASELINE 9864/10000",
+    "AFTER_30_SAME_DIGIT_CORRECTIONS 9865/10000",
+    "ACCEPTED 30",
+    "CORRECTION_PROBABILITY 0.11496406897013117 -> 0.9822992813794026",
+    "CLASS_COUNTS [980, 1135, 1032, 1010, 982, 892, 958, 1028, 974, 1009]",
+    "CLASS_BEFORE [969, 1127, 1020, 996, 970, 873, 950, 1013, 956, 990]",
+    "CLASS_AFTER [969, 1127, 1020, 996, 970, 873, 950, 1013, 957, 990]",
+    "PREDICTED_COUNTS [978, 1136, 1039, 1012, 982, 882, 961, 1034, 969, 1007]",
+    "280PX_DARK_ON_WHITE 984/1000",
+    "280PX_WHITE_ON_BLACK 984/1000"
+  ],
+  "canvas_before": "raw=984, preview=984, canvas=979 / 1000",
+  "canvas_after": "raw=984, preview=984, canvas=984 / 1000",
+  "training_before": [
+    "INITIAL 9864 [969, 1127, 1020, 996, 970, 873, 950, 1013, 956, 990] distribution [978, 1136, 1040, 1012, 982, 882, 961, 1034, 968, 1007]",
+    "TrainingProgress[epoch=1, totalEpochs=3, trainingLoss=0.04358421181175309, validationAccuracy=0.971]",
+    "TrainingProgress[epoch=2, totalEpochs=3, trainingLoss=0.02701434160040871, validationAccuracy=0.9645]",
+    "TrainingProgress[epoch=3, totalEpochs=3, trainingLoss=0.014126178579362594, validationAccuracy=0.973]",
+    "AFTER_DEFAULT_TRAINING 9815 [971, 1126, 1022, 989, 958, 875, 950, 1002, 935, 987] distribution [987, 1131, 1058, 1003, 969, 897, 971, 1021, 945, 1018]",
+    "ACCEPTED_100_DIFFERENT_THREES=2",
+    "AFTER_DIFFERENT_THREES 9814 [971, 1126, 1023, 992, 958, 874, 950, 999, 933, 988] distribution [987, 1132, 1057, 1013, 969, 895, 970, 1015, 942, 1020]"
+  ],
+  "training_after": [
+    "INITIAL 9864 [969, 1127, 1020, 996, 970, 873, 950, 1013, 956, 990] distribution [978, 1136, 1040, 1012, 982, 882, 961, 1034, 968, 1007]",
+    "TrainingProgress[epoch=1, totalEpochs=3, trainingLoss=0.04358421181175309, validationAccuracy=0.971]",
+    "TrainingProgress[epoch=2, totalEpochs=3, trainingLoss=0.02701434160040871, validationAccuracy=0.9645]",
+    "TrainingProgress[epoch=3, totalEpochs=3, trainingLoss=0.014126178579362594, validationAccuracy=0.973]",
+    "AFTER_DEFAULT_TRAINING 9864 [969, 1127, 1020, 996, 970, 873, 950, 1013, 956, 990] distribution [978, 1136, 1040, 1012, 982, 882, 961, 1034, 968, 1007]",
+    "ACCEPTED_100_DIFFERENT_THREES=100",
+    "AFTER_DIFFERENT_THREES 9864 [969, 1127, 1020, 996, 970, 873, 950, 1013, 956, 990] distribution [978, 1136, 1040, 1012, 982, 882, 961, 1034, 968, 1007]"
+  ],
+  "tests": 41
+}

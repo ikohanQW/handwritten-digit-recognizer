@@ -1,0 +1,10 @@
+target/
+.idea/
+data/mnist/*.gz
+data/mnist/*.ubyte
+models/*.bin
+*.iml
+*.log
+data/mnist/*.f32
+.venv-model/
+__pycache__/

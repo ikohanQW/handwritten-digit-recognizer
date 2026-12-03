@@ -1,0 +1,128 @@
+.root {
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #f3f5f9;
+    -fx-text-fill: #20283a;
+}
+
+.header {
+    -fx-background-color: linear-gradient(to right, #18243b, #273b60);
+}
+
+.app-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.author-chip {
+    -fx-text-fill: white;
+    -fx-background-color: rgba(255, 255, 255, 0.13);
+    -fx-padding: 8 14;
+    -fx-background-radius: 18;
+}
+
+.workspace-scroll, .workspace-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: #dfe4ed;
+    -fx-border-radius: 12;
+    -fx-padding: 16;
+    -fx-effect: dropshadow(gaussian, rgba(36, 48, 75, 0.08), 12, 0.15, 0, 3);
+}
+
+.section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #27344d;
+}
+
+.section-label {
+    -fx-font-weight: bold;
+}
+
+.muted {
+    -fx-text-fill: #69758c;
+}
+
+.digit-canvas {
+    -fx-effect: dropshadow(gaussian, rgba(30, 40, 60, 0.20), 10, 0.15, 0, 2);
+}
+
+.predicted-digit {
+    -fx-font-size: 78px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #316fe8;
+}
+
+.confidence {
+    -fx-font-size: 15px;
+    -fx-text-fill: #52617a;
+}
+
+.preview {
+    -fx-background-color: #161b27;
+}
+
+.probability-digit {
+    -fx-font-weight: bold;
+    -fx-min-width: 14px;
+}
+
+.probability-value {
+    -fx-min-width: 48px;
+    -fx-alignment: center-right;
+    -fx-text-fill: #5b6780;
+}
+
+.button {
+    -fx-cursor: hand;
+    -fx-background-color: #edf1f7;
+    -fx-text-fill: #27344d;
+    -fx-background-radius: 7;
+    -fx-padding: 7 11;
+}
+
+.button:hover {
+    -fx-background-color: #dfe6f1;
+}
+
+.primary-button {
+    -fx-background-color: #316fe8;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.primary-button:hover {
+    -fx-background-color: #255fc9;
+}
+
+.button:disabled {
+    -fx-opacity: 0.52;
+}
+
+.progress-bar > .bar {
+    -fx-background-color: #316fe8;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab:selected {
+    -fx-background-color: white;
+}
+
+.status-bar {
+    -fx-background-color: white;
+    -fx-border-color: #dfe4ed transparent transparent transparent;
+}
+
+.chart-series-line {
+    -fx-stroke: #316fe8;
+    -fx-stroke-width: 2.5px;
+}
+
+.default-color0.chart-line-symbol {
+    -fx-background-color: #316fe8, white;
+}

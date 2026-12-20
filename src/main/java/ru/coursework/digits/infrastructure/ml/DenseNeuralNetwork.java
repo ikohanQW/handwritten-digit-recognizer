@@ -16,7 +16,8 @@ public final class DenseNeuralNetwork implements NeuralNetworkPort {
 
     private final int inputSize;
     private final int hiddenSize;
-    private final PersonalExampleMemory personalMemory = new PersonalExampleMemory();
+    // Kept for compatibility with saved models. Prediction uses the trained weights.
+    private List<DigitSample> legacyExamples = List.of();
 
     private final double[] inputWeights;
     private final double[] hiddenBiases;
@@ -47,7 +48,7 @@ public final class DenseNeuralNetwork implements NeuralNetworkPort {
     public synchronized Prediction predict(double[] pixels) {
         ForwardPass pass = forward(pixels);
 
-        return Prediction.from(personalMemory.adjust(pixels, pass.probabilities));
+        return Prediction.from(pass.probabilities);
     }
 
     @Override
@@ -57,7 +58,7 @@ public final class DenseNeuralNetwork implements NeuralNetworkPort {
         return new NetworkInspection(
                 pixels,
                 pass.hidden,
-                personalMemory.adjust(pixels, pass.probabilities),
+                pass.probabilities,
                 inputWeights,
                 hiddenSize
         );
@@ -132,7 +133,7 @@ public final class DenseNeuralNetwork implements NeuralNetworkPort {
                 hiddenBiases,
                 outputWeights,
                 outputBiases,
-                personalMemory.snapshot()
+                legacyExamples
         );
     }
 
@@ -150,16 +151,7 @@ public final class DenseNeuralNetwork implements NeuralNetworkPort {
         Arrays.fill(hiddenBiasVelocity, 0.0);
         Arrays.fill(outputVelocity, 0.0);
         Arrays.fill(outputBiasVelocity, 0.0);
-        personalMemory.restore(state.personalExamples());
-    }
-
-    @Override
-    public synchronized void learnExample(DigitSample sample) {
-        if (inputSize != DigitSample.PIXEL_COUNT) {
-            throw new IllegalArgumentException("Личные примеры требуют входа 28×28");
-        }
-
-        personalMemory.add(sample);
+        legacyExamples = state.personalExamples();
     }
 
     private ForwardPass forward(double[] pixels) {

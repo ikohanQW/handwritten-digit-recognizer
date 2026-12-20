@@ -14,10 +14,6 @@ public interface NeuralNetworkPort {
 
     double trainBatch(List<DigitSample> batch, double learningRate);
 
-    default void learnExample(DigitSample sample) {
-        throw new UnsupportedOperationException("Модель не поддерживает личные примеры");
-    }
-
     NeuralNetworkState snapshot();
 
     void restore(NeuralNetworkState state);

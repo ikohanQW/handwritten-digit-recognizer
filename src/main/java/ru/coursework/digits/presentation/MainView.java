@@ -23,18 +23,12 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-import javafx.stage.DirectoryChooser;
-import javafx.stage.FileChooser;
 import javafx.stage.Window;
 import ru.coursework.digits.application.TrainingRequest;
 import ru.coursework.digits.presentation.component.DigitCanvas;
 import ru.coursework.digits.presentation.component.LayerVisualizationPane;
 import ru.coursework.digits.presentation.component.ProbabilityPane;
 
-import javax.imageio.ImageIO;
-import java.awt.image.BufferedImage;
-import java.io.File;
-import java.io.IOException;
 import java.nio.file.Path;
 
 public final class MainView extends BorderPane {
@@ -138,7 +132,7 @@ public final class MainView extends BorderPane {
 
         Label confidence = new Label();
         confidence.textProperty().bind(Bindings.createStringBinding(
-                () -> String.format("Уверенность %.1f %%", viewModel.confidenceProperty().get() * 100),
+                () -> DisplayText.confidence(viewModel.confidenceProperty().get()),
                 viewModel.confidenceProperty()));
         confidence.getStyleClass().add("confidence");
 
@@ -200,7 +194,7 @@ public final class MainView extends BorderPane {
     }
 
     private Parent createTrainingPane() {
-        datasetLabel.setText("Папка: " + datasetPath.toAbsolutePath());
+        datasetLabel.setText(DisplayText.datasetPath(datasetPath));
         datasetLabel.getStyleClass().add("muted");
         datasetLabel.setWrapText(true);
 
@@ -344,65 +338,21 @@ public final class MainView extends BorderPane {
     }
 
     private void openImage() {
-        FileChooser chooser = new FileChooser();
-        chooser.setTitle("Выберите изображение цифры");
-        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter(
-                "Изображения", "*.png", "*.jpg", "*.jpeg", "*.bmp"
-        ));
-        File file = chooser.showOpenDialog(window());
-
-        if (file == null) {
-            return;
-        }
-
-        try {
-            BufferedImage image = ImageIO.read(file);
-
-            if (image == null) {
-                throw new IOException("формат не поддерживается");
-            }
-            digitCanvas.showImage(image);
-            viewModel.statusProperty().set("Изображение загружено: " + file.getName());
-        } catch (IOException exception) {
-            viewModel.statusProperty().set("Не удалось открыть изображение: " + exception.getMessage());
-        }
+        FileDialogs.openImage(window()).ifPresent(path -> viewModel.openImage(path, digitCanvas::showImage));
     }
 
     private void chooseDatasetDirectory() {
-        DirectoryChooser chooser = new DirectoryChooser();
-        chooser.setTitle("Папка с файлами MNIST");
-        File selected = chooser.showDialog(window());
-
-        if (selected != null) {
-            datasetPath = selected.toPath();
-            datasetLabel.setText("Папка: " + datasetPath.toAbsolutePath());
-        }
+        FileDialogs.chooseDataset(window()).ifPresent(path -> {
+            datasetPath = path;
+            datasetLabel.setText(DisplayText.datasetPath(path));
+        });
     }
 
     private void saveModel() {
-        FileChooser chooser = modelChooser("Сохранить модель");
-        chooser.setInitialFileName("digit-model.dnet");
-        File selected = chooser.showSaveDialog(window());
-
-        if (selected != null) {
-            viewModel.saveModel(selected.toPath());
-        }
+        FileDialogs.saveModel(window()).ifPresent(viewModel::saveModel);
     }
 
     private void loadModel() {
-        FileChooser chooser = modelChooser("Загрузить модель");
-        File selected = chooser.showOpenDialog(window());
-
-        if (selected != null) {
-            viewModel.loadModel(selected.toPath());
-        }
-    }
-
-    private FileChooser modelChooser(String title) {
-        FileChooser chooser = new FileChooser();
-        chooser.setTitle(title);
-        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Модель Digit Recognizer", "*.dnet", "*.bin"));
-
-        return chooser;
+        FileDialogs.loadModel(window()).ifPresent(viewModel::loadModel);
     }
 }

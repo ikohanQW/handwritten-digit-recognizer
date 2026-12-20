@@ -22,18 +22,19 @@ public final class QualityBenchmark {
         var network = new DenseNeuralNetwork(784, state.hiddenSize(), 56L);
         network.restore(state);
         List<DigitSample> normalized = new ArrayList<>();
-        int[] counts = new int[10];
 
         for (int i = 0; i < source.size(); i++) {
             var sample = source.get(i);
             normalized.add(new DigitSample(preprocessor.normalize(sample.pixels()), sample.label()));
-            counts[sample.label()]++;
         }
 
         int[] before = correct(network, normalized);
         System.out.println("JAVA_BASELINE " + Arrays.stream(before).sum() + "/" + source.size());
         DigitSample difficult = normalized.stream()
                 .filter(s -> s.label() == 8 && network.predict(s.pixels()).digit() != 8).findFirst().orElseThrow();
+        List<DigitSample> heldOut = normalized.stream().filter(sample -> sample != difficult).toList();
+        int[] counts = new int[10];
+        heldOut.forEach(sample -> counts[sample.label()]++);
         double probabilityBefore = network.predict(difficult.pixels()).probabilities()[8];
         var fineTune = new FineTuneUseCase(network, new ReplaySampleStore().loadBundled());
         int accepted = 0;
@@ -44,8 +45,10 @@ public final class QualityBenchmark {
             }
         }
 
-        int[] after = correct(network, normalized);
-        System.out.println("AFTER_30_SAME_DIGIT_CORRECTIONS " + Arrays.stream(after).sum() + "/" + source.size());
+        int[] after = correct(network, heldOut);
+        System.out.println("BEFORE_ON_HELD_OUT " + Arrays.stream(before).sum() + "/" + heldOut.size());
+        System.out.println("AFTER_30_SAME_DIGIT_CORRECTIONS_ON_HELD_OUT "
+                + Arrays.stream(after).sum() + "/" + heldOut.size());
         System.out.println("ACCEPTED " + accepted);
         System.out.println("CORRECTION_PROBABILITY " + probabilityBefore + " -> "
                 + network.predict(difficult.pixels()).probabilities()[8]);
@@ -53,7 +56,7 @@ public final class QualityBenchmark {
         System.out.println("CLASS_BEFORE " + Arrays.toString(before));
         System.out.println("CLASS_AFTER " + Arrays.toString(after));
         int[] predictedCounts = new int[10];
-        normalized.forEach(s -> predictedCounts[network.predict(s.pixels()).digit()]++);
+        heldOut.forEach(s -> predictedCounts[network.predict(s.pixels()).digit()]++);
         System.out.println("PREDICTED_COUNTS " + Arrays.toString(predictedCounts));
         network.restore(state);
         int darkCorrect = 0, lightCorrect = 0;

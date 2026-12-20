@@ -1,6 +1,7 @@
 package ru.coursework.digits.presentation;
 
 import javafx.application.Platform;
+import ru.coursework.digits.infrastructure.image.ImageFileReader;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.ObjectProperty;
@@ -71,6 +72,18 @@ public final class MainViewModel {
                 : "Модель инициализирована случайно. Загрузите MNIST и выполните обучение.");
     }
 
+    void openImage(Path path, Consumer<BufferedImage> displayImage) {
+        runTask("Загрузка изображения…", new Task<BufferedImage>() {
+            @Override
+            protected BufferedImage call() throws java.io.IOException {
+                return ImageFileReader.read(path);
+            }
+        }, image -> {
+            displayImage.accept(image);
+            status.set("Изображение загружено: " + path.getFileName());
+        });
+    }
+
     public void recognize(BufferedImage image) {
         if (!ensureIdle()) {
             return;
@@ -137,7 +150,7 @@ public final class MainViewModel {
                         postProgress(this, () -> {
                             progress.set(item.epoch() / (double) item.totalEpochs());
                             status.set("Эпоха " + item.epoch() + "/" + item.totalEpochs()
-                                    + ", точность: " + String.format("%.2f %%", item.validationAccuracy() * 100));
+                                    + ", точность: " + DisplayText.accuracy(item.validationAccuracy()));
                             progressConsumer.accept(item);
                         }), this::isCancelled);
             }
@@ -147,7 +160,7 @@ public final class MainViewModel {
                     : summary.selectedEpoch() == 0
                     ? "Обучение завершено. Сохранена исходная модель: новые эпохи не улучшили проверку всех цифр."
                     : "Сохранена лучшая эпоха " + summary.selectedEpoch() + ", точность: "
-                    + String.format("%.2f %%", summary.finalAccuracy() * 100));
+                    + DisplayText.accuracy(summary.finalAccuracy()));
         });
     }
 
@@ -231,7 +244,7 @@ public final class MainViewModel {
 
         models.reset();
         resetRecognition();
-        status.set("Встроенная модель восстановлена. Личные исправления сброшены.");
+        status.set("Встроенная модель восстановлена. Изменения весов сброшены.");
     }
 
     private boolean ensureIdle() {
